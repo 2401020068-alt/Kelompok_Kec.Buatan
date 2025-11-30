@@ -1,0 +1,222 @@
+:root {
+    --primary-linear: #27ae60;
+    --primary-poly: #e74c3c;
+    /* Warna Header Transparan (tidak dipakai variabel lagi untuk bg header) */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- VIDEO BACKGROUND --- */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    object-fit: cover;
+    /*filter: brightness(0.6);  Gelap agar teks terbaca */
+}
+
+/* --- HEADER TRANSPARANT & KECIL --- */
+.header-container {
+    width: 100%;
+    background-color: transparent; /* Transparan total */
+    padding: 10px 20px; /* Padding diperkecil */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Box shadow dihilangkan agar menyatu */
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: white; /* Logo jadi putih agar terlihat di atas video */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    letter-spacing: 1px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px; /* Jarak antar tombol sedikit dirapatkan */
+}
+
+/* --- TOMBOL BIRU MUDA --- */
+.nav-btn {
+    background-color: #caf0f8; /* Biru Muda Pucat */
+    border: none;
+    padding: 8px 15px; /* Ukuran tombol sedikit lebih compact */
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    color: #023e8a; /* Teks Biru Gelap */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background-color: #90e0ef; /* Biru muda saat hover */
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background-color: #00b4d8; /* Biru lebih terang saat aktif */
+    color: white;
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.5);
+}
+
+/* --- CONTENT WRAPPER --- */
+.main-content {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+    margin-top: 0; /* Direset karena header transparan */
+    box-sizing: border-box;
+}
+
+.model-section {
+    display: none;
+    animation: fadeIn 0.6s;
+}
+
+.model-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- STYLE KHUSUS HALAMAN HOME --- */
+#section-home {
+    /* Home section tidak butuh background container */
+    position: relative;
+    height: 80vh; /* Mengambil sisa tinggi layar */
+}
+
+.home-title {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    font-size: 4rem; /* Tulisan Besar */
+    font-weight: 800;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    pointer-events: none; /* Agar tidak mengganggu klik */
+}
+
+/* --- CARDS & CONTAINERS --- */
+.container {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    backdrop-filter: blur(4px);
+    margin-bottom: 20px;
+}
+
+h3 { margin-top: 0; color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; font-size: 1.2rem; }
+p { color: #555; line-height: 1.5; }
+
+.chart-wrapper {
+    position: relative;
+    height: 400px;
+    width: 100%;
+}
+
+/* --- PREDICTION BOX STYLES --- */
+.prediction-box {
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.linear-box { background-color: #e8f6f3; border-left: 5px solid var(--primary-linear); }
+.poly-box { background-color: #fdedec; border-left: 5px solid var(--primary-poly); }
+
+.form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+.form-group { flex: 1; }
+
+label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+input[type="number"] {
+    width: 100%; padding: 12px; border: 1px solid #ddd;
+    border-radius: 6px; box-sizing: border-box; font-size: 1rem;
+}
+
+input[type="range"] { width: 100%; cursor: pointer; }
+
+button.predict-btn {
+    width: 100%; padding: 12px; border: none; border-radius: 6px;
+    color: white; font-size: 16px; cursor: pointer; font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-linear { background-color: var(--primary-linear); }
+.btn-linear:hover { background-color: #1e8449; }
+
+.btn-poly { background-color: var(--primary-poly); }
+.btn-poly:hover { background-color: #c0392b; }
+
+.result {
+    margin-top: 15px; text-align: center; font-size: 1.2em; font-weight: bold;
+    padding: 10px; border-radius: 6px; display: none; background: white;
+}
+
+.degree-display {
+    float: right; background: var(--primary-poly); color: white;
+    padding: 2px 8px; border-radius: 4px; font-size: 0.9em;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (TAMPILAN HP)
+   ========================================= */
+@media screen and (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .logo { display: none; /* Sembunyikan logo dashboard di HP agar fokus ke tombol */ }
+
+    .nav-buttons {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .nav-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+        flex: 1;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .home-title {
+        font-size: 2.5rem; /* Ukuran teks Kelompok lebih kecil di HP */
+        bottom: 80px; /* Naik sedikit karena biasanya ada navbar browser di HP */
+        left: 20px;
+    }
+
+    .main-content { padding: 15px; }
+    .container { padding: 15px; }
+    .form-row { flex-direction: column; gap: 10px; }
+    .chart-wrapper { height: 300px; }
+}

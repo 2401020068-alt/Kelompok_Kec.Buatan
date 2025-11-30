@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Prediksi Suhu Laut - Kelompok 2</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+</head>
+<body>
+
+    <video id="bg-video" autoplay muted loop playsinline>
+        <source src="laut3.mp4" type="video/mp4">
+        Browser Anda tidak mendukung tag video.
+    </video>
+
+    <div class="header-container">
+        <div class="logo"></div> 
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="switchTab('home', this)">HOME</button>
+            <button class="nav-btn" onclick="switchTab('linear', this)">LINEAR</button>
+            <button class="nav-btn" onclick="switchTab('poly1', this)">POLYNOMIAL</button>
+            <button class="nav-btn" onclick="switchTab('poly2', this)">POLYNOMIAL V2</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div id="section-home" class="model-section active">
+            <div class="home-title">KELOMPOK 2</div>
+        </div>
+
+        <div id="section-linear" class="model-section">
+            <div class="container">
+                <h3>Grafik Linear Regression</h3>
+                <p>Tren jangka panjang (Garis Lurus). Cocok untuk melihat kenaikan rata-rata.</p>
+                <div class="chart-wrapper">
+                    <canvas id="linearChart"></canvas>
+                </div>
+            </div>
+            <div class="container">
+                <h3>Alat Prediksi (Linear)</h3>
+                <div class="prediction-box linear-box">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tahun</label>
+                            <input type="number" id="linTahun" value="2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Bulan (1-12)</label>
+                            <input type="number" id="linBulan" value="5">
+                        </div>
+                    </div>
+                    <button class="predict-btn btn-linear" onclick="predictLinearUI()">Hitung Prediksi Linear</button>
+                    <div id="resultLinear" class="result" style="color: var(--primary-linear); border: 1px dashed var(--primary-linear);"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-poly1" class="model-section">
+            <div class="container">
+                <h3>Grafik Polynomial (Degree 8)</h3>
+                <p>Tren kompleks (Kurva). Cocok untuk menangkap pola fluktuatif.</p>
+                <p id="poly1Status" style="font-size:0.9em; color:green;">Model Siap! (Degree 8)</p>
+                <div class="chart-wrapper">
+                    <canvas id="polyChart1"></canvas>
+                </div>
+            </div>
+            <div class="container">
+                <h3>Alat Prediksi (Polynomial V1)</h3>
+                <div class="prediction-box poly-box">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tahun</label>
+                            <input type="number" id="poly1Tahun" value="2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Bulan (1-12)</label>
+                            <input type="number" id="poly1Bulan" value="8">
+                        </div>
+                    </div>
+                    <button class="predict-btn btn-poly" onclick="predictPoly1UI()">Hitung Prediksi Polynomial</button>
+                    <div id="resultPoly1" class="result" style="color: var(--primary-poly); border: 1px dashed var(--primary-poly);"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-poly2" class="model-section">
+            <div class="container">
+                <h3>
+                    Polynomial Regression V2
+                    <span id="degLabel" class="degree-display">Degree: 4</span>
+                </h3>
+                <p>Atur slider di bawah untuk mengatasi Overfitting.</p>
+                
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border:1px solid #ddd;">
+                    <label for="degreeSlider">Kompleksitas Model (Degree):</label>
+                    <input type="range" id="degreeSlider" min="1" max="9" value="4" oninput="updatePoly2Degree(this.value)">
+                    <small style="color: #666; display:block; margin-top:5px;">
+                        * Geser ke <b>3 atau 4</b> untuk hasil akurat.<br>
+                        * Geser ke <b>8 atau 9</b> untuk melihat error.
+                    </small>
+                </div>
+
+                <p id="poly2Status" style="font-size:0.9em; color:orange;">Melatih Model...</p>
+                <div class="chart-wrapper">
+                    <canvas id="polyChart2"></canvas>
+                </div>
+            </div>
+
+            <div class="container">
+                <h3>Alat Prediksi (Polynomial V2)</h3>
+                <div class="prediction-box poly-box">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tahun</label>
+                            <input type="number" id="poly2Tahun" value="2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Bulan (1-12)</label>
+                            <input type="number" id="poly2Bulan" value="8">
+                        </div>
+                    </div>
+                    <button class="predict-btn btn-poly" onclick="predictPoly2UI()">Hitung Prediksi Polynomial V2</button>
+                    <div id="resultPoly2" class="result" style="color: var(--primary-poly); border: 1px dashed var(--primary-poly);"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
