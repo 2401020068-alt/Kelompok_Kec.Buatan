@@ -67,7 +67,7 @@ function renderLinearChart() {
         options: { 
             responsive: true, 
             maintainAspectRatio: false, 
-            scales: { x: { type: 'linear', position: 'bottom', title: {display:true, text:'Bulan ke-n'} } } 
+            scales: { x: { type: 'linear', position: 'bottom', title: {display:true, text:'Bulan'} } } 
         }
     });
 }
@@ -80,14 +80,15 @@ function predictLinearUI() {
     
     const div = document.getElementById('resultLinear');
     div.style.display = 'block';
-    div.innerHTML = `>> HASIL: ${hasil.toFixed(2)} °C <br><small>(Bulan ke-${bulan_n})</small>`;
+    div.innerHTML = `HASIL PREDIKSI: ${hasil.toFixed(2)} °C`;
 }
 
 // =========================================================================
-// BAGIAN 3: POLYNOMIAL V1 (FIXED DEGREE 8)
+// BAGIAN 3: POLYNOMIAL V1 (FIXED DEGREE 4)
 // =========================================================================
 let polyTheta1 = null;
-const DEGREE_V1 = 8;
+const DEGREE_V1 = 4; // DIUBAH DARI 8 MENJADI 4
+// Teks status diubah di index.html
 
 function trainPoly1() {
     try {
@@ -135,13 +136,13 @@ function renderPolyChart1() {
         data: {
             datasets: [
                 { label: 'Data Aktual', data: bulan_ke.map((b,i)=>({x:b, y:suhu_aktual[i]})), backgroundColor: 'blue' },
-                { type: 'line', label: 'Poly V1 (Deg 8)', data: smoothX.map((b,i)=>({x:b, y:smoothY[i]})), borderColor: '#e74c3c', borderWidth: 2, pointRadius: 0, tension: 0.4 }
+                { type: 'line', label: `Poly V1 (Deg ${DEGREE_V1})`, data: smoothX.map((b,i)=>({x:b, y:smoothY[i]})), borderColor: '#e74c3c', borderWidth: 2, pointRadius: 0, tension: 0.4 }
             ]
         },
         options: { 
             responsive: true, 
             maintainAspectRatio: false, 
-            scales: { x: { type: 'linear', position: 'bottom', title:{display:true, text:'Bulan ke-n'} } } 
+            scales: { x: { type: 'linear', position: 'bottom', title:{display:true, text:'Bulan'} } } 
         }
     });
 }
@@ -154,7 +155,7 @@ function predictPoly1UI() {
     const hasil = predictPoly1Value(bulan_n);
     const div = document.getElementById('resultPoly1');
     div.style.display = 'block';
-    div.innerHTML = `>> HASIL: ${hasil.toFixed(2)} °C <br><small>(Deg 8 | Bulan ke-${bulan_n})</small>`;
+    div.innerHTML = `HASIL PREDIKSI: ${hasil.toFixed(2)} °C`;
 }
 
 // =========================================================================
@@ -185,8 +186,8 @@ function trainPoly2() {
         
         polyTheta2 = math.multiply(XT_X_inv, XT_Y);
         
-        document.getElementById('poly2Status').innerText = `Model Siap! (Degree ${currentDegreeV2})`;
-        document.getElementById('poly2Status').style.color = "green";
+        //document.getElementById('poly2Status').innerText = `Model Siap! (Degree ${currentDegreeV2})`;
+        //document.getElementById('poly2Status').style.color = "green";
         renderPolyChart2();
     } catch (err) {
         console.error(err);
@@ -233,7 +234,7 @@ function renderPolyChart2() {
             responsive: true, 
             maintainAspectRatio: false, 
             scales: { 
-                x: { type: 'linear', position: 'bottom', title:{display:true, text:'Bulan ke-n (Termasuk Prediksi)'} },
+                x: { type: 'linear', position: 'bottom', title:{display:true, text:'Bulan'} },
                 y: { title: {display:true, text:'Suhu (°C)'} }
             } 
         }
@@ -248,7 +249,7 @@ function predictPoly2UI() {
     const hasil = predictPoly2Value(bulan_n);
     const div = document.getElementById('resultPoly2');
     div.style.display = 'block';
-    div.innerHTML = `>> HASIL: ${hasil.toFixed(2)} °C <br><small>(Deg ${currentDegreeV2} | Bulan ke-${bulan_n})</small>`;
+    div.innerHTML = `HASIL PREDIKSI: ${hasil.toFixed(2)} °C`;
 }
 
 // =========================================================================
